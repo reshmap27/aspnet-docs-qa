@@ -12,6 +12,13 @@ from google.genai._interactions_errors import (
     RateLimitError,
 )
 from pydantic import BaseModel, Field
+from tenacity import (
+    before_sleep_log,
+    retry,
+    retry_if_exception_type,
+    stop_after_attempt,
+    wait_exponential_jitter,
+)
 
 load_dotenv()
 
@@ -19,11 +26,16 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 log = logging.getLogger("ask")
 
 client = genai.Client()
+
 MODEL = "gemini-3.5-flash-lite"
+REQUEST_TIMEOUT_SECONDS = 30
 
 # USD per 1 million tokens on the paid tier (checked December 2026). The free tier costs 0.
 PRICE_INPUT_PER_M = 0.30
 PRICE_OUTPUT_PER_M = 2.50
+
+# Approximate exchange rate, December 2026. Check a live source and update it.
+USD_TO_INR = 95.0
 
 app = FastAPI()
 
@@ -42,6 +54,22 @@ def estimate_cost(input_tokens: int, output_tokens: int) -> float:
     return (input_tokens * PRICE_INPUT_PER_M + output_tokens * PRICE_OUTPUT_PER_M) / 1_000_000
 
 
+@retry(
+    retry=retry_if_exception_type((APIConnectionError, RateLimitError)),
+    stop=stop_after_attempt(3),
+    wait=wait_exponential_jitter(initial=1, max=8),
+    before_sleep=before_sleep_log(log, logging.WARNING),
+    reraise=True,
+)
+
+def call_gemini(question: str):
+    return client.interactions.create(
+        model=MODEL,
+        input=question,
+        timeout=REQUEST_TIMEOUT_SECONDS,
+    )
+
+
 @app.get("/")
 async def root():
     return {"message": "Hello World"}
@@ -51,11 +79,7 @@ async def root():
 def ask(request: AskRequest):
     start = time.perf_counter()
     try:
-        interaction = client.interactions.create(
-            model=MODEL,
-            input=request.question,
-            timeout=30,
-        )
+        interaction = call_gemini(request.question)
     except (NotFoundError, AuthenticationError) as e:
         log.error("Gemini config error: %s %s", type(e).__name__, e)
         raise HTTPException(status_code=500, detail="Server configuration problem (model or API key).")
@@ -69,8 +93,6 @@ def ask(request: AskRequest):
     seconds = time.perf_counter() - start
     input_tokens = interaction.usage.total_input_tokens
     output_tokens = interaction.usage.total_output_tokens
-    # Approximate exchange rate, December 2026. Check a live source and update it.
-    USD_TO_INR = 95.0
     cost_usd = estimate_cost(input_tokens, output_tokens)
     log.info(
         "ask model=%s input_tokens=%d output_tokens=%d seconds=%.2f est_cost_usd=%.6f est_cost_inr=%.4f",
