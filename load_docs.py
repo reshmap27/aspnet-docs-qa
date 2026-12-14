@@ -39,6 +39,14 @@ def split_front_matter(raw: str) -> tuple[dict, str]:
     return meta, raw[match.end():]
 
 
+def strip_comments(text: str) -> str:
+    """Remove <!-- ... --> comments, but leave code fences untouched."""
+    pieces = re.split(r"(```.*?```)", text, flags=re.S)
+    for i in range(0, len(pieces), 2):  # even pieces are prose, odd pieces are code
+        pieces[i] = re.sub(r"<!--.*?-->", "", pieces[i], flags=re.S)
+    return "".join(pieces)
+
+
 def find_include(target: str, base_dir: Path) -> Path | None:
     path = DOCS_ROOT / target[2:] if target.startswith("~/") else base_dir / target
     return path if path.is_file() else None
@@ -53,7 +61,7 @@ def resolve_includes(text: str, base_dir: Path, missing: list[str], depth: int =
         if path is None:
             missing.append(target)
             return ""
-        included = path.read_text(encoding="utf-8")
+        included = strip_comments(path.read_text(encoding="utf-8"))
         if depth < 3:
             included = resolve_includes(included, path.parent, missing, depth + 1)
         return "\n" + included + "\n"
@@ -106,7 +114,7 @@ def load_docs(missing: list[str] | None = None) -> list[Doc]:
             continue
         raw = path.read_text(encoding="utf-8")
         meta, body = split_front_matter(raw)
-        body = resolve_includes(body, path.parent, missing)
+        body = resolve_includes(strip_comments(body), path.parent, missing)
         text, omitted = clean(body)
         docs.append(
             Doc(
