@@ -26,13 +26,17 @@ def build_prompt(question: str, chunks: list[dict]) -> str:
     return (
         "Answer the question using only the numbered sources below. "
         "Cite the source number for every claim. "
+        "Each quote must be copied exactly from its source as one continuous piece of text: "
+        "keep backticks and punctuation, and never join passages with '...'. "
+        "To use two separate passages, give two citations. "
         "If the sources do not contain the answer, set found_in_sources to false.\n\n"
         f"Sources:\n{sources}\n\nQuestion: {question}"
     )
 
 
 def normalize(text: str) -> str:
-    return " ".join(text.split())
+    """Ignore differences in spacing and backticks, which change formatting but not meaning."""
+    return " ".join(text.replace("`", "").split())
 
 
 def ask(question: str) -> tuple[CitedAnswer, list[dict]]:
