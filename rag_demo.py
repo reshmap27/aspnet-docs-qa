@@ -25,7 +25,8 @@ def build_prompt(question: str, chunks: list[dict]) -> str:
     )
     return (
         "Answer the question using only the numbered sources below. "
-        "Cite the source number for every claim. "
+        "Give a complete answer that covers every relevant point in the sources, explaining why as well as what. "
+        "Cite the source number for every claim, with one citation for each point. "
         "Each quote must be copied exactly from its source as one continuous piece of text: "
         "keep backticks and punctuation, and never join passages with '...'. "
         "To use two separate passages, give two citations. "
