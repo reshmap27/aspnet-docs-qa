@@ -1,0 +1,28 @@
+# Libraries this project needs. Install them all with:
+#   pip install -r requirements.txt
+# Versions are pinned so the project works the same on every machine.
+
+# Web API
+fastapi==0.165.1
+uvicorn==0.55.0
+
+# Gemini (answers and embeddings)
+google-genai==3.7.0
+
+# Data models and JSON checking
+pydantic==2.14.4
+
+# Reads GEMINI_API_KEY from the .env file
+python-dotenv==1.2.4
+
+# Retries when Gemini is busy
+tenacity==9.1.4
+
+# Downloads the docs (load_docs.py)
+requests==2.34.2
+
+# Vector database
+chromadb==1.5.9
+
+# Keyword search (BM25) for hybrid search
+rank-bm25==0.2.2

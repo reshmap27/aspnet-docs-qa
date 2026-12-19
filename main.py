@@ -127,22 +127,47 @@ def check_citations(result: CitedAnswer, chunks: list[dict]) -> list[CitationOut
     return checked
 
 
+NOT_FOUND_TEXT = "I could not find this in the ASP.NET Core docs."
+
+
+def build_stream_prompt(question: str, chunks: list[dict]) -> str:
+    """Like build_prompt, but asks for plain text with [1]-style markers instead of JSON."""
+    sources = "\n\n".join(
+        f"[{i}] {c['title']} > {c['heading']}\n{c['text']}" for i, c in enumerate(chunks, start=1)
+    )
+    return (
+        "Answer the question using only the numbered sources below. "
+        "Give a complete answer that explains why as well as what. "
+        "After each claim, write the number of its source in square brackets, like [1]. "
+        f"If the sources do not contain the answer, reply only: {NOT_FOUND_TEXT}\n\n"
+        f"Sources:\n{sources}\n\nQuestion: {question}"
+    )
+
+
+def sources_footer(chunks: list[dict]) -> str:
+    """The list sent after the streamed answer, so each [n] can be looked up."""
+    lines = [f"[{i}] {c['url']}" for i, c in enumerate(chunks, start=1)]
+    return "\n\nSources:\n" + "\n".join(lines)
+
+
 @retry_transient
-def start_gemini_stream(question: str):
+def start_gemini_stream(prompt: str):
     return client.interactions.create(
         model=MODEL,
-        input=question,
+        input=prompt,
         stream=True,
         timeout=REQUEST_TIMEOUT_SECONDS,
     )
 
 
-def stream_answer(stream, start: float):
+def stream_answer(stream, start: float, chunks: list[dict]):
     input_tokens = 0
     output_tokens = 0
+    answer = ""
     try:
         for event in stream:
             if event.event_type == "step.delta" and event.delta.type == "text":
+                answer += event.delta.text
                 yield event.delta.text
             elif event.event_type == "interaction.completed":
                 usage = event.interaction.usage
@@ -152,6 +177,8 @@ def stream_answer(stream, start: float):
         log.error("Gemini stream stopped early: %s %s", type(e).__name__, e)
         yield "\n[The AI service stopped early. Try again.]"
         return
+    if NOT_FOUND_TEXT not in answer:
+        yield sources_footer(chunks)
     log_usage("ask_stream", input_tokens, output_tokens, time.perf_counter() - start)
 
 
@@ -192,7 +219,8 @@ def ask(request: AskRequest):
 def ask_stream(request: AskRequest):
     start = time.perf_counter()
     try:
-        stream = start_gemini_stream(request.question)
+        chunks = [chunk for _, chunk in search(request.question, top_k=TOP_K)]
+        stream = start_gemini_stream(build_stream_prompt(request.question, chunks))
     except APIError as e:
         raise to_http_error(e)
-    return StreamingResponse(stream_answer(stream, start), media_type="text/plain")
+    return StreamingResponse(stream_answer(stream, start, chunks), media_type="text/plain")

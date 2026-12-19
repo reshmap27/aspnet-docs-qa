@@ -1,0 +1,424 @@
+{
+  "summary": {
+    "mode": "vector",
+    "questions": 30,
+    "search_hit_at_5": 1.0,
+    "mrr": 0.9074074074074074
+  },
+  "rows": [
+    {
+      "id": 1,
+      "type": "how-to",
+      "question": "How do I configure logging in ASP.NET Core?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/logging",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/logging",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/logging",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/logging",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/logging"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 2,
+      "type": "why",
+      "question": "Why does middleware order matter?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/routing"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 3,
+      "type": "fact",
+      "question": "Which environment variable sets the runtime environment of an ASP.NET Core web app?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 4,
+      "type": "fact",
+      "question": "If a setting is in appsettings.json and is also passed as a command-line argument, which value wins?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 5,
+      "type": "compare",
+      "question": "What is the difference between IOptions, IOptionsSnapshot and IOptionsMonitor?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration/options",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration/options",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration/options",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration/options",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration/options"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 6,
+      "type": "how-to",
+      "question": "How do I run a long-running background task in ASP.NET Core?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/hosted-services",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/hosted-services",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/hosted-services",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/hosted-services"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 7,
+      "type": "how-to",
+      "question": "How do I show a custom error page in production?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/error-handling",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/error-handling",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/error-handling",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/web-host",
+        "https://learn.microsoft.com/aspnet/core/fundamentals"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 8,
+      "type": "why",
+      "question": "What service lifetime does AddDbContext use by default, and why?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 9,
+      "type": "fact",
+      "question": "Where can a minimal API route handler parameter be bound from?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/parameter-binding",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/parameter-binding",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/route-handlers",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/parameter-binding"
+      ],
+      "hit": true,
+      "rank": 2
+    },
+    {
+      "id": 10,
+      "type": "out-of-scope",
+      "question": "How do I configure a foreign key with the Fluent API in Entity Framework Core?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration"
+      ]
+    },
+    {
+      "id": 11,
+      "type": "fact",
+      "question": "What do UseRouting and UseEndpoints do?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/routing",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/routing",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/routing",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/routing",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/routing"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 12,
+      "type": "why",
+      "question": "Why should I use IHttpClientFactory to create HttpClient instances?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/http-requests",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/http-requests",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/http-requests",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices",
+        "https://learn.microsoft.com/aspnet/core/fundamentals"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 13,
+      "type": "how-to",
+      "question": "How do I enable session state in ASP.NET Core?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/app-state",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/app-state",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/app-state",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/app-state",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/app-state"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 14,
+      "type": "fact",
+      "question": "What can the URL rewriting middleware be used for?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/url-rewriting",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/url-rewriting",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/url-rewriting",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/url-rewriting",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/url-rewriting"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 15,
+      "type": "fact",
+      "question": "Where should I put static files like images and CSS?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/static-files",
+        "https://learn.microsoft.com/aspnet/core/fundamentals",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/static-files",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/static-files",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/static-files"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 16,
+      "type": "how-to",
+      "question": "How do I turn on HTTP logging?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/http-logging",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/http-logging",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/http-logging",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/servers/yarp/diagnosing-yarp-issues",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/http-logging"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 17,
+      "type": "fact",
+      "question": "Is HttpContext thread safe?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/use-http-context",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/http-context",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/use-http-context",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/use-http-context"
+      ],
+      "hit": true,
+      "rank": 2
+    },
+    {
+      "id": 18,
+      "type": "how-to",
+      "question": "How do I return different kinds of HTTP responses from a minimal API endpoint?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/responses",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/responses",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/responses",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/openapi/include-metadata"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 19,
+      "type": "how-to",
+      "question": "How do I add a filter to a minimal API endpoint?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/min-api-filters",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/min-api-filters",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/min-api-filters",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/min-api-filters",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/min-api-filters"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 20,
+      "type": "fact",
+      "question": "What are the benefits of publishing an app with Native AOT?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/native-aot",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/native-aot",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/aot/native-aot-tutorial",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/native-aot",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/aot/native-aot-tutorial"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 21,
+      "type": "how-to",
+      "question": "How do I run some code only in the Development environment?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/web-host",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments"
+      ],
+      "hit": true,
+      "rank": 2
+    },
+    {
+      "id": 22,
+      "type": "how-to",
+      "question": "How can I configure the URLs that Kestrel listens on?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel/endpoints",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel/endpoints",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel/endpoints",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel/endpoints"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 23,
+      "type": "fact",
+      "question": "How are validation rules declared for minimal APIs?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/validation",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/validation",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/responses",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/validation"
+      ],
+      "hit": true,
+      "rank": 2
+    },
+    {
+      "id": 24,
+      "type": "fact",
+      "question": "Which services does the .NET Generic Host register automatically?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host",
+        "https://learn.microsoft.com/aspnet/core/fundamentals"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 25,
+      "type": "fact",
+      "question": "How does the request decompression middleware know a request body is compressed?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware/request-decompression",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware/request-decompression",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware/request-decompression",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware/request-decompression",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware/request-decompression"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 26,
+      "type": "how-to",
+      "question": "How do I generate an OpenAPI document for my API?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/openapi/overview",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/openapi/aspnetcore-openapi",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/openapi/aspnetcore-openapi",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/openapi/aspnetcore-openapi",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/openapi/aspnetcore-openapi"
+      ],
+      "hit": true,
+      "rank": 2
+    },
+    {
+      "id": 27,
+      "type": "fact",
+      "question": "Which methods does the IHostedService interface define?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/hosted-services",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/hosted-services",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 28,
+      "type": "why",
+      "question": "Why should ASP.NET Core apps avoid blocking calls?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/websockets",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "id": 29,
+      "type": "out-of-scope",
+      "question": "How do I deploy an ASP.NET Core app to AWS Elastic Beanstalk?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/startup",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/native-aot"
+      ]
+    },
+    {
+      "id": 30,
+      "type": "out-of-scope",
+      "question": "What is the capital of France?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/aot/request-delegate-generator/diagnostics/rdg003",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/aot/request-delegate-generator/diagnostics/rdg011",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/aot/request-delegate-generator/diagnostics/rdg006",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/localization/provide-resources",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/aot/request-delegate-generator/diagnostics/rdg013"
+      ]
+    }
+  ]
+}
