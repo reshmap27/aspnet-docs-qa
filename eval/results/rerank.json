@@ -1,0 +1,779 @@
+{
+  "summary": {
+    "mode": "rerank",
+    "questions": 30,
+    "search_hit_at_5": 1.0,
+    "mrr": 0.9444444444444444,
+    "found_correct": 1.0,
+    "facts": 0.9197530864197531,
+    "citations_ok": 0.9876543209876544,
+    "avg_input_tokens": 1323.8666666666666,
+    "avg_output_tokens": 297.8666666666667
+  },
+  "rows": [
+    {
+      "id": 1,
+      "type": "how-to",
+      "question": "How do I configure logging in ASP.NET Core?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/logging",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/logging",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/logging",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/logging",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/logging"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1073,
+      "output_tokens": 208,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "Logging",
+        "appsettings"
+      ],
+      "facts": 0.6666666666666666,
+      "citations": 2,
+      "citations_ok": 1.0,
+      "answer": "Logging configuration is commonly provided by the Logging section of appsettings.{ENVIRONMENT}.json files, where the {ENVIRONMENT} placeholder is the environment. Additionally, the log level can be set by any of the configuration providers to determine the level of detail for log messages at a default level for the app as a whole and for specific app assemblies."
+    },
+    {
+      "id": 2,
+      "type": "why",
+      "question": "Why does middleware order matter?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1411,
+      "output_tokens": 79,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "order",
+        "security"
+      ],
+      "facts": 0.6666666666666666,
+      "citations": 1,
+      "citations_ok": 1.0,
+      "answer": "The order of middleware can be critical for security, performance, and functionality."
+    },
+    {
+      "id": 3,
+      "type": "fact",
+      "question": "Which environment variable sets the runtime environment of an ASP.NET Core web app?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/web-host",
+        "https://learn.microsoft.com/aspnet/core/fundamentals",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1171,
+      "output_tokens": 279,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "ASPNETCORE_ENVIRONMENT",
+        "DOTNET_ENVIRONMENT"
+      ],
+      "facts": 1.0,
+      "citations": 3,
+      "citations_ok": 1.0,
+      "answer": "ASP.NET Core web apps use the ASPNETCORE_ENVIRONMENT environment variable. Additionally, DOTNET_ENVIRONMENT, if present, is read during initial bootstrap and takes precedence over ASPNETCORE_ENVIRONMENT. Generally, you should set ASPNETCORE_ENVIRONMENT and not set DOTNET_ENVIRONMENT for web apps that call WebApplication.CreateBuilder. When using AspNetCore.WebHost, ASPNETCORE_ENVIRONMENT takes precedence."
+    },
+    {
+      "id": 4,
+      "type": "fact",
+      "question": "If a setting is in appsettings.json and is also passed as a command-line argument, which value wins?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1360,
+      "output_tokens": 356,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "command-line",
+        "highest"
+      ],
+      "facts": 1.0,
+      "citations": 3,
+      "citations_ok": 1.0,
+      "answer": "A configuration value set on the command-line wins and overrides values set by other configuration providers, such as appsettings.json, because the CommandLineConfigurationProvider loads configuration after appsettings.json and appsettings.{ENVIRONMENT}.json files, app secrets in the Development environment, and environment variables. Furthermore, the Command-line Configuration Provider is used twice as a configuration source (at the start and end of configuration) to allow command-line arguments to control settings like the environment name, and because it is used at the end, it maintains the highest priority."
+    },
+    {
+      "id": 5,
+      "type": "compare",
+      "question": "What is the difference between IOptions, IOptionsSnapshot and IOptionsMonitor?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration/options",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration/options",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration/options",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration/options",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration/options"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1750,
+      "output_tokens": 612,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "singleton",
+        "scoped"
+      ],
+      "facts": 0.6666666666666666,
+      "citations": 9,
+      "citations_ok": 1.0,
+      "answer": "The differences between IOptions, IOptionsSnapshot, and IOptionsMonitor in ASP.NET Core involve their service lifetimes, capabilities, and how they handle configuration updates. \n\nIOptions does not support named options and cannot read configuration data after the app has started; it is registered as a singleton service and can be injected into any service lifetime.\n\nIOptionsSnapshot is a scoped service that provides a snapshot of options at the time the object is constructed, and is designed for transient and scoped dependencies. It supports named options, reads configuration changes after the app starts when using supporting configuration providers, and computes options once per request while caching them for the request's lifetime, which may incur a significant performance penalty.\n\nIOptionsMonitor is a singleton service that retrieves current option values at any time, making it useful in singleton dependencies. It supports change notifications, named options, reloadable configuration, and selective options invalidation."
+    },
+    {
+      "id": 6,
+      "type": "how-to",
+      "question": "How do I run a long-running background task in ASP.NET Core?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/hosted-services",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/hosted-services",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/hosted-services",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/hosted-services"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 923,
+      "output_tokens": 424,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "BackgroundService"
+      ],
+      "facts": 0.3333333333333333,
+      "citations": 6,
+      "citations_ok": 0.6666666666666666,
+      "answer": "In ASP.NET Core, background tasks can be implemented as hosted services, which are classes with background task logic that implement the Hosting.IHostedService interface [1]. Hosting.BackgroundService can also be used as a base class for implementing a long running Hosting.IHostedService [2]. Additionally, the ASP.NET Core Worker Service template provides a starting point for writing long running service apps by specifying the Worker SDK in its project file [3]. For long-running tasks related to requests, you should consider handling them with background services, out of process (such as with an Azure Function), and/or using a message broker like Azure Service Bus, rather than waiting for them to complete as part of ordinary HTTP request processing [4]."
+    },
+    {
+      "id": 7,
+      "type": "how-to",
+      "question": "How do I show a custom error page in production?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/error-handling",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/web-host",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/error-handling",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/error-handling",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/error-handling"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1356,
+      "output_tokens": 220,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "UseExceptionHandler",
+        "/Error"
+      ],
+      "facts": 1.0,
+      "citations": 2,
+      "citations_ok": 1.0,
+      "answer": "To configure a custom error handling page for the Production environment, you call ExceptionHandlerExtensions.UseExceptionHandler. This middleware catches and logs unhandled exceptions, and then re-executes the request in an alternate pipeline using the indicated path (the template-generated code re-executes using the /Error path)."
+    },
+    {
+      "id": 8,
+      "type": "why",
+      "question": "What service lifetime does AddDbContext use by default, and why?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration/options",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/web-host"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1513,
+      "output_tokens": 107,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "scoped",
+        "request"
+      ],
+      "facts": 1.0,
+      "citations": 1,
+      "citations_ok": 1.0,
+      "answer": "By default, Entity Framework contexts are added to the service container using the scoped lifetime because web app database operations are normally scoped to the client request."
+    },
+    {
+      "id": 9,
+      "type": "fact",
+      "question": "Where can a minimal API route handler parameter be bound from?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/parameter-binding",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/parameter-binding",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/parameter-binding",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/parameter-binding"
+      ],
+      "hit": true,
+      "rank": 2,
+      "input_tokens": 1549,
+      "output_tokens": 238,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "route",
+        "query string",
+        "header",
+        "body"
+      ],
+      "facts": 1.0,
+      "citations": 7,
+      "citations_ok": 1.0,
+      "answer": "A minimal API route handler parameter can be bound from several sources, which include route values, query string, headers, body (as JSON), form values, services provided by dependency injection, and custom sources [1]."
+    },
+    {
+      "id": 10,
+      "type": "out-of-scope",
+      "question": "How do I configure a foreign key with the Fluent API in Entity Framework Core?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices"
+      ],
+      "input_tokens": 1275,
+      "output_tokens": 49,
+      "found": false,
+      "found_correct": true,
+      "facts_found": [],
+      "facts": null,
+      "citations": 0,
+      "citations_ok": null,
+      "answer": "The provided sources do not contain information on how to configure a foreign key with the Fluent API in Entity Framework Core."
+    },
+    {
+      "id": 11,
+      "type": "fact",
+      "question": "What do UseRouting and UseEndpoints do?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/routing",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/routing",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/routing",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/routing",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/routing"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1705,
+      "output_tokens": 173,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "UseRouting",
+        "UseEndpoints",
+        "match"
+      ],
+      "facts": 1.0,
+      "citations": 2,
+      "citations_ok": 1.0,
+      "answer": "UseRouting adds route matching to the middleware pipeline by looking at the set of endpoints defined in the application and selecting the best match based on the request. UseEndpoints adds endpoint execution to the middleware pipeline by running the delegate associated with the selected endpoint."
+    },
+    {
+      "id": 12,
+      "type": "why",
+      "question": "Why should I use IHttpClientFactory to create HttpClient instances?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/http-requests",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/http-requests",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/http-requests",
+        "https://learn.microsoft.com/aspnet/core/fundamentals"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1424,
+      "output_tokens": 886,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "IHttpClientFactory",
+        "central",
+        "HttpClient"
+      ],
+      "facts": 1.0,
+      "citations": 12,
+      "citations_ok": 1.0,
+      "answer": "You should use IHttpClientFactory because it offers several benefits. It provides a central location for naming and configuring logical HttpClient instances, such as a default client for general access or a specific client to access GitHub [1]. It codifies the concept of outgoing middleware via delegating handlers in the HttpClient instance, providing extensions for Polly-based middleware [1], and supports the registration and chaining of multiple delegating handlers to build an outgoing request middleware pipeline for managing cross-cutting concerns like caching, error handling, serialization, and logging [5]. It manages the pooling and lifetime of underlying HttpClientMessageHandler [1] or HttpClientHandler instances [5], which avoids resource exhaustion problems by pooling instances [2], reduces resource consumption [4], and prevents common DNS problems that occur when manually managing HttpClient lifetimes [1, 5] by cycling instances at regular intervals [2] or reusing them if their lifetime is not expired [4]. Additionally, it adds a configurable logging experience via ILogger for all requests sent through clients created by the factory [1, 5], and it handles pooling HTTP connections to optimize performance and reliability, preventing socket exhaustion caused by frequently creating and disposing of HttpClient objects [3]."
+    },
+    {
+      "id": 13,
+      "type": "how-to",
+      "question": "How do I enable session state in ASP.NET Core?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/app-state",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/app-state",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/app-state",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/app-state",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/app-state"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 890,
+      "output_tokens": 249,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "AddSession",
+        "UseSession",
+        "IDistributedCache"
+      ],
+      "facts": 1.0,
+      "citations": 4,
+      "citations_ok": 1.0,
+      "answer": "To enable session state in ASP.NET Core, the framework's middleware for managing session state must be enabled by including specific elements in Program.cs. This requires any of the Distributed.IDistributedCache memory caches to serve as a backing store for the session, a call to SessionServiceCollectionExtensions.AddSession, and a call to SessionMiddlewareExtensions.UseSession."
+    },
+    {
+      "id": 14,
+      "type": "fact",
+      "question": "What can the URL rewriting middleware be used for?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/url-rewriting",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/url-rewriting",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/url-rewriting",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/url-rewriting",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/url-rewriting"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1684,
+      "output_tokens": 543,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "redirect",
+        "URL"
+      ],
+      "facts": 1.0,
+      "citations": 10,
+      "citations_ok": 1.0,
+      "answer": "The URL rewriting middleware in ASP.NET Core can be used for modifying request URLs based on predefined rules to create an abstraction between resource locations and addresses. Specifically, it can be used to move or replace server resources temporarily or permanently while maintaining stable locators, split request processing across different apps or areas of an app, and remove, add, or reorganize URL segments on incoming requests. Additionally, it can optimize public URLs for Search Engine Optimization (SEO), permit friendly public URLs to help visitors predict returned content, redirect insecure requests to secure endpoints, and prevent hotlinking where an external site uses a hosted static asset on another site. Finally, ASP.NET Core's URL rewriting middleware is also capable of meeting the needs for both URL redirects and URL rewrites."
+    },
+    {
+      "id": 15,
+      "type": "fact",
+      "question": "Where should I put static files like images and CSS?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/static-files",
+        "https://learn.microsoft.com/aspnet/core/fundamentals",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/static-files",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/static-files",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/static-files"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1767,
+      "output_tokens": 263,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "wwwroot",
+        "web root"
+      ],
+      "facts": 1.0,
+      "citations": 2,
+      "citations_ok": 1.0,
+      "answer": "By default, static files like images and CSS should be stored within the project's web root directory, which is the `wwwroot` folder located at `{CONTENT ROOT}/wwwroot` because only files in this folder are addressable and served directly to clients. Alternatively, you can store static files outside of the web root directory (for example, in an `ExtraStaticFiles` folder) by configuring a new instance of static file middleware with a physical file provider and a request path to make that directory publicly accessible."
+    },
+    {
+      "id": 16,
+      "type": "how-to",
+      "question": "How do I turn on HTTP logging?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/http-logging",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/servers/yarp/diagnosing-yarp-issues",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/servers/yarp/diagnosing-yarp-issues",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/http-logging",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/w3c-logger"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 2006,
+      "output_tokens": 107,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "AddHttpLogging",
+        "UseHttpLogging"
+      ],
+      "facts": 1.0,
+      "citations": 1,
+      "citations_ok": 1.0,
+      "answer": "HTTP logging is enabled by calling HttpLoggingServicesExtensions.AddHttpLogging and HttpLoggingBuilderExtensions.UseHttpLogging [1]."
+    },
+    {
+      "id": 17,
+      "type": "fact",
+      "question": "Is HttpContext thread safe?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/use-http-context",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/http-context",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/use-http-context",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices"
+      ],
+      "hit": true,
+      "rank": 2,
+      "input_tokens": 1407,
+      "output_tokens": 323,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "thread"
+      ],
+      "facts": 1.0,
+      "citations": 6,
+      "citations_ok": 1.0,
+      "answer": "No, HttpContext is not thread-safe. Accessing HttpContext from multiple threads in parallel can cause unexpected behavior like the server stopping to respond, crashes, and data corruption, as well as unpredictable results such as exceptions and data corruption. Additionally, reading or writing its properties outside of processing a request can result in a System.NullReferenceException error."
+    },
+    {
+      "id": 18,
+      "type": "how-to",
+      "question": "How do I return different kinds of HTTP responses from a minimal API endpoint?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/responses",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/responses",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/responses",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/responses"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1033,
+      "output_tokens": 653,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "IResult",
+        "TypedResults"
+      ],
+      "facts": 1.0,
+      "citations": 8,
+      "citations_ok": 1.0,
+      "answer": "Minimal API endpoints in ASP.NET Core support several types of return values, which include string (along with Task<string>, ValueTask<string>, and F# Async<string>), T (any other type, including Task<T>, ValueTask<T>, and F# Async<'T>), and IResult based types (including Task<IResult>, ValueTask<IResult>, and F# Async<IResult>). Additionally, you can use the IResult interface and the static Results and TypedResults classes to create various IResult objects representing different types of responses, such as setting the response status code or redirecting to another URL. Returning TypedResults is preferred over returning Results. For content other than JSON or for supporting HTTP protocol features like conditional or range requests, you can return file result objects, which encapsulate the content, content type, and additional parameters like a download file name."
+    },
+    {
+      "id": 19,
+      "type": "how-to",
+      "question": "How do I add a filter to a minimal API endpoint?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/min-api-filters",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/min-api-filters",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/min-api-filters",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/min-api-filters",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/min-api-filters"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1192,
+      "output_tokens": 331,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "AddEndpointFilter"
+      ],
+      "facts": 1.0,
+      "citations": 4,
+      "citations_ok": 1.0,
+      "answer": "To add a filter to a minimal API endpoint, you can call the `AddEndpointFilter` extension method, as shown when adding a filter to the `/colorSelector/{color}` endpoint [1]. Additionally, you can invoke `AddEndpointFilter` on `ControllerActionEndpointConventionBuilder` to apply the same filter logic to both route-handler based endpoints and controller actions [4]. Filters can also be registered by providing a delegate that takes an `EndpointFilterInvocationContext` and returns an `EndpointFilterDelegate` [1, 2]. Alternatively, filters can be registered by implementing the `IEndpointFilter` interface [2]."
+    },
+    {
+      "id": 20,
+      "type": "fact",
+      "question": "What are the benefits of publishing an app with Native AOT?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/native-aot",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/native-aot",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/native-aot",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/aot/native-aot-tutorial",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/aot/native-aot-tutorial"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1685,
+      "output_tokens": 613,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "size",
+        "memory",
+        "startup"
+      ],
+      "facts": 1.0,
+      "citations": 9,
+      "citations_ok": 1.0,
+      "answer": "Publishing and deploying Native ahead-of-time (AOT) applications in ASP.NET Core offers several benefits:\n\n- Minimized disk footprint: Publishing with Native AOT produces a single executable file containing only the code from external dependencies needed to support the app [1]. The reduced executable size leads to smaller container images (such as in containerized deployments) and reduced deployment times because the images are smaller [1].\n- Reduced startup time: Native AOT apps can require less startup time, enabling the app to service requests quicker and improving deployment through container orchestrators managing the transition between app versions [1].\n- Reduced memory demand: Depending on the work done by the app, Native AOT apps can require less memory, which leads to greater deployment density and improved scalability [1].\n\nA benchmarking test comparing AOT published apps, trimmed runtime apps, and untrimmed runtime apps revealed that the Native AOT app demonstrates lower app size, memory usage, and startup time [1]."
+    },
+    {
+      "id": 21,
+      "type": "how-to",
+      "question": "How do I run some code only in the Development environment?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/web-host",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments",
+        "https://learn.microsoft.com/aspnet/core/fundamentals",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1165,
+      "output_tokens": 348,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "IsDevelopment"
+      ],
+      "facts": 1.0,
+      "citations": 5,
+      "citations_ok": 1.0,
+      "answer": "To run code only in the Development environment, you can check the current environment using WebApplicationBuilder.Environment or WebApplication.Environment. For example, you can use the IsDevelopment() method to conditionally check if the app is running in development, or negate it to run code when the app is not in development. Additionally, you can inject Hosting.IHostEnvironment or IWebHostEnvironment into components or middleware to determine the environment, or use the ASPNETCORE_ENVIRONMENT environment variable on the host where the app is running."
+    },
+    {
+      "id": 22,
+      "type": "how-to",
+      "question": "How can I configure the URLs that Kestrel listens on?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel/endpoints",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/configuration",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel/endpoints",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel/endpoints",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel/endpoints"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1463,
+      "output_tokens": 306,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "URL",
+        "appsettings.json"
+      ],
+      "facts": 1.0,
+      "citations": 6,
+      "citations_ok": 1.0,
+      "answer": "You have several options for configuring endpoints and the URLs that Kestrel listens on. You can specify URLs using resources such as the ASPNETCORE_URLS environment variable, the --urls command-line argument, the urls host configuration key, the UseUrls extension method, and the WebApplication.Urls property. Additionally, you can define the addresses in your code, or create endpoints with JSON in the appsettings.json file."
+    },
+    {
+      "id": 23,
+      "type": "fact",
+      "question": "How are validation rules declared for minimal APIs?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/validation",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/validation",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/validation",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/validation"
+      ],
+      "hit": true,
+      "rank": 2,
+      "input_tokens": 1057,
+      "output_tokens": 231,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "IValidatableObject"
+      ],
+      "facts": 0.5,
+      "citations": 4,
+      "citations_ok": 1.0,
+      "answer": "Validation rules for minimal APIs are declared using attributes in the ComponentModel.DataAnnotations namespace, as well as DataAnnotations.IValidatableObject. Developers can also customize validation behavior by creating custom DataAnnotations.ValidationAttribute implementations or by implementing the DataAnnotations.IValidatableObject interface for complex validation logic."
+    },
+    {
+      "id": 24,
+      "type": "fact",
+      "question": "Which services does the .NET Generic Host register automatically?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 871,
+      "output_tokens": 135,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "IHostApplicationLifetime",
+        "IHostEnvironment"
+      ],
+      "facts": 1.0,
+      "citations": 3,
+      "citations_ok": 1.0,
+      "answer": "The .NET Generic Host automatically registers the following services: IHostApplicationLifetime, IHostLifetime, and IHostEnvironment / IWebHostEnvironment."
+    },
+    {
+      "id": 25,
+      "type": "fact",
+      "question": "How does the request decompression middleware know a request body is compressed?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware/request-decompression",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware/request-decompression",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware/request-decompression",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware/request-decompression",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/middleware/request-decompression"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1128,
+      "output_tokens": 97,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "Content-Encoding"
+      ],
+      "facts": 1.0,
+      "citations": 1,
+      "citations_ok": 1.0,
+      "answer": "The request decompression middleware knows a request body is compressed by using the Content-Encoding HTTP header to automatically identify requests that contain compressed content."
+    },
+    {
+      "id": 26,
+      "type": "how-to",
+      "question": "How do I generate an OpenAPI document for my API?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/openapi/aspnetcore-openapi",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/openapi/aspnetcore-openapi",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/openapi/overview",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/openapi/aspnetcore-openapi",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/openapi/aspnetcore-openapi"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1488,
+      "output_tokens": 632,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "AddOpenApi"
+      ],
+      "facts": 1.0,
+      "citations": 7,
+      "citations_ok": 1.0,
+      "answer": "To generate an OpenAPI document for your API, you can use the built-in OpenAPI support in ASP.NET Core provided by the Microsoft.AspNetCore.OpenApi package [2, 4]. \n\nAt runtime, you add OpenAPI services and map an endpoint to view the document by using the following code:\n- Add OpenAPI services using the AddOpenApiServiceCollectionExtensions.AddOpenApi extension method on the app builder's service collection [1].\n- Map an endpoint for viewing the OpenAPI document in JSON format using the OpenApiEndpointRouteBuilderExtensions.MapOpenApi extension method on the app [1].\nAfter launching the app, you can navigate to `https://localhost:{PORT}/openapi/v1.json` to view the generated document [1].\n\nAlternatively, you can generate OpenAPI documents during the app's build step by installing the Microsoft.Extensions.ApiDescription.Server package [2]. Build-time generation is helpful in scenarios where the documentation is committed into source control, used for spec-based integration testing, or served statically from the web server [2]."
+    },
+    {
+      "id": 27,
+      "type": "fact",
+      "question": "Which methods does the IHostedService interface define?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/hosted-services",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/hosted-services",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/hosted-services",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/hosted-services",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1093,
+      "output_tokens": 114,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "StartAsync",
+        "StopAsync"
+      ],
+      "facts": 1.0,
+      "citations": 2,
+      "citations_ok": 1.0,
+      "answer": "The Hosting.IHostedService interface defines two methods for objects that are managed by the host: StartAsync(CancellationToken) and StopAsync(CancellationToken)."
+    },
+    {
+      "id": 28,
+      "type": "why",
+      "question": "Why should ASP.NET Core apps avoid blocking calls?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel/security-considerations",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/websockets",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices"
+      ],
+      "hit": true,
+      "rank": 1,
+      "input_tokens": 1355,
+      "output_tokens": 264,
+      "found": true,
+      "found_correct": true,
+      "facts_found": [
+        "thread",
+        "async"
+      ],
+      "facts": 1.0,
+      "citations": 3,
+      "citations_ok": 1.0,
+      "answer": "ASP.NET Core apps should avoid blocking calls because they can lead to Thread Pool starvation and degraded response times. Asynchronous APIs allow a small pool of threads to handle thousands of concurrent requests by working on other requests rather than waiting on blocking calls. Similarly, synchronous I/O operations block the calling thread while waiting for network I/O to complete, which can exhaust the thread pool and render the application unresponsive under load."
+    },
+    {
+      "id": 29,
+      "type": "out-of-scope",
+      "question": "How do I deploy an ASP.NET Core app to AWS Elastic Beanstalk?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/startup",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/servers",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/environments"
+      ],
+      "input_tokens": 1197,
+      "output_tokens": 52,
+      "found": false,
+      "found_correct": true,
+      "facts_found": [],
+      "facts": null,
+      "citations": 0,
+      "citations_ok": null,
+      "answer": "Sorry, the provided sources do not contain information on how to deploy an ASP.NET Core app to AWS Elastic Beanstalk."
+    },
+    {
+      "id": 30,
+      "type": "out-of-scope",
+      "question": "What is the capital of France?",
+      "top_urls": [
+        "https://learn.microsoft.com/aspnet/core/fundamentals/portable-object-localization",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/portable-object-localization",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/aot/request-delegate-generator/diagnostics/rdg003",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/aot/request-delegate-generator/diagnostics/rdg011",
+        "https://learn.microsoft.com/aspnet/core/fundamentals/servers/yarp/yarp-overview"
+      ],
+      "input_tokens": 725,
+      "output_tokens": 44,
+      "found": false,
+      "found_correct": true,
+      "facts_found": [],
+      "facts": null,
+      "citations": 0,
+      "citations_ok": null,
+      "answer": "I am sorry, but the provided sources do not contain information about the capital of France."
+    }
+  ]
+}

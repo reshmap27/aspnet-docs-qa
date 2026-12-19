@@ -5,7 +5,7 @@ together, so it can tell "mentions the right words" apart from "actually answers
 It costs one extra Gemini call per question, so it is slower and uses more quota.
 """
 
-from google.genai._interactions_errors import APIConnectionError, RateLimitError
+from google.genai._interactions_errors import APIConnectionError, InternalServerError, RateLimitError
 from pydantic import BaseModel, Field, ValidationError
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
@@ -33,7 +33,7 @@ def build_rerank_prompt(question: str, chunks: list[dict]) -> str:
     )
 
 
-@retry(retry=retry_if_exception_type((APIConnectionError, RateLimitError)),
+@retry(retry=retry_if_exception_type((APIConnectionError, RateLimitError, InternalServerError)),
        stop=stop_after_attempt(5), wait=wait_exponential(min=5, max=60), reraise=True)
 def ask_for_ranking(prompt: str):
     return client.interactions.create(

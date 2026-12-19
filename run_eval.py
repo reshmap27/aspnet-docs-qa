@@ -16,7 +16,7 @@ import json
 import time
 from pathlib import Path
 
-from google.genai._interactions_errors import APIConnectionError, RateLimitError
+from google.genai._interactions_errors import APIConnectionError, InternalServerError, RateLimitError
 from pydantic import ValidationError
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
@@ -29,7 +29,7 @@ ANSWER_MODEL = "gemini-3.5-flash-lite"
 PAUSE_SECONDS = 4.5  # stay under the free tier's requests-per-minute limit
 
 
-@retry(retry=retry_if_exception_type((APIConnectionError, RateLimitError)),
+@retry(retry=retry_if_exception_type((APIConnectionError, RateLimitError, InternalServerError)),
        stop=stop_after_attempt(5), wait=wait_exponential(min=5, max=60), reraise=True)
 def generate(prompt: str):
     return client.interactions.create(
