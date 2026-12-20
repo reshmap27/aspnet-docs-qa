@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    image: aspnet-docs-qa
+    container_name: docs-qa
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
