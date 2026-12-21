@@ -3,7 +3,6 @@ kind: Deployment
 metadata:
   name: docs-qa
 spec:
-  replicas: 3
   selector:
     matchLabels:
       app: docs-qa
@@ -16,11 +15,19 @@ spec:
         - name: api
           image: aspnet-docs-qa:latest
           imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
           ports:
             - containerPort: 8000
           envFrom:
             - secretRef:
                 name: gemini-key
+            - configMapRef:
+                name: docs-qa-settings
           readinessProbe:
             httpGet:
               path: /
