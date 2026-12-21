@@ -28,6 +28,7 @@
 # rag_demo         = our own file: prompt builder, answer model, TOP_K (=5), normalize().
 # search           = our own file: finds the doc chunks that best match a question.
 # tenacity         = a retry library (like Polly in .NET).
+# tracing          = our own file: OpenTelemetry spans, a stopwatch per step (Stage 5).
 import logging
 import time
 
@@ -44,7 +45,7 @@ from google.genai._interactions_errors import (
 )
 from pydantic import BaseModel, Field, ValidationError
 from rag_demo import TOP_K, CitedAnswer, build_prompt, normalize
-from search import search
+from search import SEARCH_MODE, search
 from tenacity import (
     before_sleep_log,
     retry,
@@ -52,6 +53,7 @@ from tenacity import (
     stop_after_attempt,
     wait_exponential_jitter,
 )
+from tracing import setup_tracing, tracer
 
 # --- Startup setup (runs once, when uvicorn loads this file) ---
 # Load the API key from .env into the environment.
@@ -79,6 +81,10 @@ USD_TO_INR = 95.0
 # Create the web app. uvicorn looks for this `app` variable ("main:app").
 # Like `var app = WebApplication.Create();` in C#.
 app = FastAPI()
+
+# Stage 5, Part D: send a trace of every request to Jaeger, but only when
+# OTEL_EXPORTER_OTLP_ENDPOINT is set. Otherwise this does nothing.
+setup_tracing(app)
 
 
 # --- Request and response models ---
@@ -284,6 +290,17 @@ def stream_answer(stream, start: float, chunks: list[dict]):
     log_usage("ask_stream", input_tokens, output_tokens, time.perf_counter() - start)
 
 
+# Search the docs and keep only the chunks (search() returns (score, chunk) pairs).
+# Wrapped in a span called "search", so the trace shows how long the search took.
+# span.set_attribute adds a label to the bar in Jaeger (like Activity.SetTag in C#).
+def find_chunks(question: str) -> list[dict]:
+    with tracer.start_as_current_span("search") as span:
+        span.set_attribute("search.mode", SEARCH_MODE)
+        chunks = [chunk for _, chunk in search(question, top_k=TOP_K)]
+        span.set_attribute("search.chunks", len(chunks))
+        return chunks
+
+
 # --- Endpoints ---
 # `@app.get("/")` is a decorator that registers the function as the handler for
 # GET /  (like app.MapGet("/", ...) in a C# Minimal API).
@@ -300,8 +317,7 @@ async def root():
 # This is a plain `def`, not `async def`: FastAPI runs it on a worker thread, which is
 # right here because the Gemini call blocks while it waits.
 # Steps:
-#   1. search() the docs; it returns (score, chunk) pairs, we keep only the chunks.
-#      `for _, chunk in ...` unpacks each pair; `_` means "I don't need this value".
+#   1. find_chunks() searches the docs for the 5 best chunks.
 #   2. Build the numbered-sources prompt and call Gemini (with retries).
 #   3. Log tokens, time and cost.
 #   4. Parse Gemini's JSON into a CitedAnswer; if the shape is wrong, return 502.
@@ -311,13 +327,18 @@ async def root():
 def ask(request: AskRequest):
     start = time.perf_counter()
     try:
-        chunks = [chunk for _, chunk in search(request.question, top_k=TOP_K)]
-        interaction = call_gemini(build_prompt(request.question, chunks))
+        chunks = find_chunks(request.question)
+        # The "gemini" span times the model call, including any retries.
+        with tracer.start_as_current_span("gemini") as span:
+            span.set_attribute("gemini.model", MODEL)
+            interaction = call_gemini(build_prompt(request.question, chunks))
+            input_tokens = interaction.usage.total_input_tokens
+            output_tokens = interaction.usage.total_output_tokens
+            span.set_attribute("gemini.input_tokens", input_tokens)
+            span.set_attribute("gemini.output_tokens", output_tokens)
     except APIError as e:
         raise to_http_error(e)
 
-    input_tokens = interaction.usage.total_input_tokens
-    output_tokens = interaction.usage.total_output_tokens
     log_usage("ask", input_tokens, output_tokens, time.perf_counter() - start)
 
     try:
@@ -326,10 +347,13 @@ def ask(request: AskRequest):
         log.error("Gemini returned JSON that doesn't match CitedAnswer: %s", e)
         raise HTTPException(status_code=502, detail="The AI service returned an answer in the wrong format.")
 
+    with tracer.start_as_current_span("check_citations"):
+        citations = check_citations(result, chunks)
+
     return AskResponse(
         answer=result.answer,
         found_in_sources=result.found_in_sources,
-        citations=check_citations(result, chunks),
+        citations=citations,
         input_tokens=input_tokens,
         output_tokens=output_tokens,
     )
@@ -343,7 +367,7 @@ def ask(request: AskRequest):
 def ask_stream(request: AskRequest):
     start = time.perf_counter()
     try:
-        chunks = [chunk for _, chunk in search(request.question, top_k=TOP_K)]
+        chunks = find_chunks(request.question)
         stream = start_gemini_stream(build_stream_prompt(request.question, chunks))
     except APIError as e:
         raise to_http_error(e)

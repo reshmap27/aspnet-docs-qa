@@ -1,3 +1,6 @@
+# Run the API and the trace viewer together:  docker compose up --build
+#   API:     http://localhost:8000/docs
+#   Traces:  http://localhost:16686  (Jaeger, Stage 5 Part D)
 services:
   api:
     build: .
@@ -7,3 +10,16 @@ services:
       - "8000:8000"
     env_file:
       - .env
+    environment:
+      # Send a trace of every request to the jaeger container below.
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+    depends_on:
+      - jaeger
+
+  # The trace viewer. 16686 = its web page, 4318 = where the API sends traces.
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    container_name: jaeger
+    ports:
+      - "16686:16686"
+      - "4318:4318"

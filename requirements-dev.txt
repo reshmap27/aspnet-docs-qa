@@ -1,0 +1,9 @@
+# Extra libraries for running the tests (Stage 5, Part A). Not needed to run the app.
+# Install with:  pip install -r requirements-dev.txt
+-r requirements.txt
+
+# The test runner (like xUnit)
+pytest==9.2.0
+
+# Needed by FastAPI's TestClient (like WebApplicationFactory's HttpClient)
+httpx==0.29.0

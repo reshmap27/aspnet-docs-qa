@@ -1,0 +1,76 @@
+# -----------------------------------------------------------------------------
+# ci.yml - GitHub Actions: checks every change automatically (Stage 5, Parts B and C).
+#
+# When it runs:
+#   - on every pull request  -> run the tests, then check the Docker image still builds
+#   - on every push to main  -> the same, and also publish the image to
+#                               ghcr.io/reshmap27/aspnet-docs-qa (GitHub Container Registry)
+#
+# Cost: free (public repo). The tests never call Gemini, so no API key is needed here.
+# The image is published with GitHub's own built-in token (GITHUB_TOKEN): no secret to set up.
+#
+# In C# terms: like an Azure DevOps pipeline with a "dotnet test" job and a
+# "docker build and push to Azure Container Registry" job.
+# -----------------------------------------------------------------------------
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# By default the jobs can only read the repo.
+permissions:
+  contents: read
+
+jobs:
+  # Job 1: install Python and the libraries, then run pytest.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -v
+
+  # Job 2: build the Docker image. Runs only if the tests passed (needs: test).
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write # allowed to publish to GitHub Container Registry
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+
+      # Log in to ghcr.io, only when we will publish (a push to main).
+      - if: github.event_name == 'push'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Work out the image name and tags: "latest" and the short commit id.
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha
+
+      # Build the image; publish it only on a push to main.
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: ${{ github.event_name == 'push' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
