@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: docs-qa
+spec:
+  type: LoadBalancer
+  selector:
+    app: docs-qa
+  ports:
+    - port: 8000
+      targetPort: 8000
