@@ -1,6 +1,10 @@
 .env
 .venv
 .git
+.github
 __pycache__
+.pytest_cache
+.DS_Store
 notes
 .claude
+tests
